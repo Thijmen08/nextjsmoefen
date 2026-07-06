@@ -1,0 +1,78 @@
+datasource db {
+  provider = "mysql"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+enum Role {
+  STUDENT
+  DOCENT
+  ADMIN
+}
+
+enum Category {
+  PROGRAMMEREN
+  DESIGN
+  DATA
+}
+
+model User {
+  id            String       @id @default(uuid())
+  email         String       @unique
+  password      String
+  name          String
+  role          Role         @default(STUDENT)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  taughtCourses Course[]     @relation("DocentCourses")
+  enrollments   Enrollment[]
+}
+
+model Course {
+  id            String         @id @default(uuid())
+  name          String
+  description   String         @db.Text
+  docent        User           @relation("DocentCourses", fields: [docentId], references: [id])
+  docentId      String
+  enrollments   Enrollment[]
+  announcements Announcement[]
+  category      Category       @default(PROGRAMMEREN)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  lessons Lesson[]
+}
+
+model Lesson {
+  id            String         @id @default(uuid())
+  title         String
+  content       String         @db.Text
+  order         Int
+  course        Course         @relation(fields: [courseId], references: [id])
+  courseId      String
+  createdAt     DateTime       @default(now())
+}
+
+model Enrollment {
+  id         String   @id @default(uuid())
+  student    User     @relation(fields: [studentId], references: [id])
+  studentId  String
+  course     Course   @relation(fields: [courseId], references: [id])
+  courseId   String
+  grade      Float?
+  enrolledAt DateTime @default(now())
+
+  @@unique([studentId, courseId])
+}
+
+model Announcement {
+  id        String   @id @default(uuid())
+  title     String
+  body      String   @db.Text
+  course    Course   @relation(fields: [courseId], references: [id])
+  courseId  String
+  createdAt DateTime @default(now())
+}

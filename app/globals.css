@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+dialog.toets-picker-dialog[open] {
+  animation: toets-dialog-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+dialog.toets-picker-dialog[open]::backdrop {
+  animation: toets-backdrop-in 220ms ease-out;
+}
+
+@keyframes toets-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toets-backdrop-in {
+  from {
+    background-color: rgba(24, 24, 27, 0);
+    backdrop-filter: blur(0);
+  }
+  to {
+    background-color: rgba(24, 24, 27, 0.6);
+    backdrop-filter: blur(4px);
+  }
+}
+
+.toets-picker-pill {
+  animation: toets-pill-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes toets-pill-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
